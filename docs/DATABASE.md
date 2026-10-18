@@ -1,9 +1,9 @@
-# Database Design — MySQL & Prisma ORM
+# Database Design — PostgreSQL (Vercel Postgres / Neon)
 
 ## Configuration
-- **Provider**: MySQL (`provider = "mysql"`)
-- **Connection URL**: Set via `DATABASE_URL="mysql://user:pass@host:3306/db"`
-- **Connection Pooling**: Supported on Vercel via Prisma Accelerate or serverless MySQL providers (PlanetScale, Aiven, Railway, AWS RDS Proxy).
+- **Provider**: PostgreSQL (`provider = "postgresql"`)
+- **Connection URL**: Set via `DATABASE_URL="postgresql://user:pass@host:5432/db?sslmode=require"`
+- **Connection Pooling**: Supported automatically on Vercel via Vercel Postgres / Neon pooler.
 
 ## Schema Entities & Relationships
 
