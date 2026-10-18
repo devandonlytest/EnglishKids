@@ -14,5 +14,13 @@ jobs:
           cache: npm
       - run: npm install
       - run: npm run db:validate
+        env:
+          DATABASE_URL: "mysql://ci_user:ci_pass@localhost:3306/eduforkids"
       - run: npm test
+        env:
+          DATABASE_URL: "mysql://ci_user:ci_pass@localhost:3306/eduforkids"
+          JWT_SECRET: "ci_jwt_secret_must_be_at_least_16_characters"
       - run: npm run build
+        env:
+          DATABASE_URL: "mysql://ci_user:ci_pass@localhost:3306/eduforkids"
+          JWT_SECRET: "ci_jwt_secret_must_be_at_least_16_characters"

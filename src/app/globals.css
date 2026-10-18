@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fffdfa;
+  --foreground: #1e293b;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-quicksand), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.font-fun {
+  font-family: var(--font-fredoka), cursive, sans-serif;
+}
+
+/* TasteSkill Tactile Buttons & Elements */
+.btn-tactile-honey {
+  @apply bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-6 py-3 rounded-2xl transition-all duration-150;
+  box-shadow: 0 4px 0 0 #d97706;
+}
+.btn-tactile-honey:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #d97706;
+}
+
+.btn-tactile-azure {
+  @apply bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-3 rounded-2xl transition-all duration-150;
+  box-shadow: 0 4px 0 0 #0284c7;
+}
+.btn-tactile-azure:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #0284c7;
+}
+
+.btn-tactile-coral {
+  @apply bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-2xl transition-all duration-150;
+  box-shadow: 0 4px 0 0 #e11d48;
+}
+.btn-tactile-coral:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #e11d48;
+}
+
+.btn-tactile-sage {
+  @apply bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl transition-all duration-150;
+  box-shadow: 0 4px 0 0 #059669;
+}
+.btn-tactile-sage:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #059669;
+}
+
+/* Card materiality */
+.card-playful {
+  @apply bg-white rounded-3xl p-6 transition-all duration-200 border-2 border-amber-100/80;
+  box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.08);
+}
+.card-playful:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -4px rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+}
+::-webkit-scrollbar-thumb {
+  background: #fbbf24;
+  border-radius: 9999px;
+}

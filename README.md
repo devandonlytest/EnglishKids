@@ -1,45 +1,71 @@
-# EduForKids — English
+# EduForKids — English (Joyful English Platform for Kids)
 
-Starter scaffold for an English-learning platform for children.
+A modern, child-friendly English-learning platform for children (ages 6–11, Primary School Grades 1–5), built with Next.js, Node.js, MySQL, Prisma, and the TasteSkill design system.
 
-## Goals
-- Build a maintainable Node.js application with an English curriculum.
-- Use AI coding agents to plan, implement, test, and maintain the project.
-- Keep generated learning content as drafts until reviewed.
-- Keep API keys and answer keys on the server.
+## Features
+- **TasteSkill Design System**: Child-friendly typography (`Outfit`, `Fredoka`, `Quicksand`), tactile spring physics, vibrant child-friendly color palettes, and zero AI-slop templates.
+- **Interactive Phonics Soundboard**: Interactive audio pronunciation for vocabulary and phonics.
+- **Curriculum Engine**: Structured Grades 1–5, units, stories, vocabulary cards with IPA, and grammar points.
+- **Safe Gamified Quiz Engine**: Server-side grading with strict student data isolation (answer keys are NEVER sent to the browser). Star rewards (1–3 stars) and celebratory confetti!
+- **AI Integration**: Google Gemini API integration generating draft lessons and exercise sets strictly into `DRAFT` status for teacher/admin review before publishing.
+- **Authentication & RBAC**: Secure HTTP-only cookies with signed JWT tokens (`ADMIN`, `TEACHER`, `PARENT`, `STUDENT`).
+- **MySQL Database**: High-performance MySQL storage managed via Prisma ORM.
+- **Vercel Deployment Ready**: Built-in `vercel.json` and optimized build pipeline for 1-click Vercel deployments.
 
-## Before running
-This is a starter scaffold, not a finished application. Review the audit and architecture docs, then choose the frontend and backend framework before implementing the UI.
+## Quick Start (Local Development)
 
-### Suggested stack
-- Node.js LTS
-- TypeScript
-- Express (API)
-- PostgreSQL
-- Prisma ORM
-- Zod for request and AI-output validation
-- Vitest for tests
-- React/Vite for frontend when ready
+### 1. Prerequisites
+- Node.js LTS (v20+ or v22+)
+- MySQL Server 8.0+ running locally (or hosted via PlanetScale/Railway/Aiven)
 
-The starter package uses TypeScript + Express as an API foundation. The frontend can be added in a separate `apps/web` workspace later.
+### 2. Configure Environment
+Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+```
+Update your MySQL credentials and JWT secret in `.env`:
+```env
+DATABASE_URL="mysql://root:password@localhost:3306/eduforkids_english"
+JWT_SECRET="your-super-secret-jwt-key-min-32-chars"
+GEMINI_API_KEY="your-gemini-api-key"
+```
 
-## Setup
-1. Install Node.js LTS and PostgreSQL.
-2. Copy `.env.example` to `.env` and update local values.
-3. Install dependencies: `npm install`
-4. Generate Prisma client: `npm run db:generate`
-5. Validate schema: `npm run db:validate`
-6. Create the initial migration against a local development database: `npm run db:migrate`
-7. Start development server: `npm run dev`
+### 3. Setup Database
+```bash
+# Generate Prisma Client
+npm run db:generate
 
-Do not run migrations against production without review and a backup.
+# Push or migrate schema to MySQL
+npm run db:push
 
-## Suggested first milestones
-1. Confirm requirements and architecture.
-2. Implement authentication and roles.
-3. Implement subjects, grade levels, lessons, vocabulary, grammar, and quizzes.
-4. Add AI content generation behind an admin-only endpoint.
-5. Add student practice and progress tracking.
-6. Add automated tests and CI.
+# Seed grades 1-5, English curriculum, sample lessons, and default users
+npm run db:seed
+```
 
-See `docs/` and `.agents/` for the project plan and coding-agent workflows.
+### 4. Start Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Testing & Validation
+```bash
+# Run unit tests
+npm test
+
+# Run linter
+npm run lint
+
+# Validate Prisma schema
+npm run db:validate
+```
+
+## Deploying to Vercel
+1. Push your repository to GitHub / GitLab.
+2. Import the project into Vercel Dashboard.
+3. Configure the following Environment Variables in Vercel:
+   - `DATABASE_URL`: Hosted MySQL connection string (e.g. PlanetScale, Aiven, Railway, AWS RDS Proxy)
+   - `JWT_SECRET`: Secure random 32+ character string
+   - `GEMINI_API_KEY`: Your Google Gemini API key
+   - `NEXT_PUBLIC_APP_URL`: Your Vercel production domain (`https://your-app.vercel.app`)
+4. Click **Deploy**. Vercel will automatically run `prisma generate && next build` and deploy your app.

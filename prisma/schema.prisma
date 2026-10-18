@@ -3,13 +3,14 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
 enum UserRole {
   ADMIN
   TEACHER
+  PARENT
   STUDENT
 }
 
@@ -48,167 +49,186 @@ enum ContentSource {
   IMPORTED
 }
 
+enum AiJobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 model User {
-  id             String           @id @default(cuid())
-  email          String           @unique
-  displayName    String
-  passwordHash   String?
-  role           UserRole         @default(STUDENT)
-  isActive       Boolean          @default(true)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  createdLessons Lesson[]         @relation("LessonCreator")
-  reviewedLessons Lesson[]        @relation("LessonReviewer")
-  attempts       Attempt[]
-  progress       LessonProgress[]
+  id              String            @id @default(cuid())
+  email           String            @unique
+  displayName     String
+  passwordHash    String?
+  role            UserRole          @default(STUDENT)
+  parentId        String?
+  isActive        Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  parent          User?             @relation("ParentChildren", fields: [parentId], references: [id])
+  children        User[]            @relation("ParentChildren")
+  createdLessons  Lesson[]          @relation("LessonCreator")
+  reviewedLessons Lesson[]          @relation("LessonReviewer")
+  attempts        Attempt[]
+  progress        LessonProgress[]
+  requestedJobs   AiGenerationJob[]
 }
 
 model Grade {
-  id        String         @id @default(cuid())
-  level     Int            @unique
-  name      String
-  lessons   Lesson[]
+  id      String   @id @default(cuid())
+  level   Int      @unique
+  name    String
+  lessons Lesson[]
 }
 
 model Subject {
-  id          String       @id @default(cuid())
-  slug        String       @unique
+  id          String   @id @default(cuid())
+  slug        String   @unique
   name        String
-  description String?
+  description String?  @db.Text
   lessons     Lesson[]
 }
 
 model Lesson {
-  id             String             @id @default(cuid())
-  gradeId        String
-  subjectId      String
-  createdById    String?
-  reviewedById   String?
-  slug           String
-  title          String
-  summary        String?
-  learningGoals  Json?
-  content        Json
-  status         PublicationStatus @default(DRAFT)
-  source         ContentSource      @default(HUMAN)
-  sourceModel    String?
-  promptVersion  String?
-  version        Int                @default(1)
-  publishedAt    DateTime?
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-  grade          Grade              @relation(fields: [gradeId], references: [id])
-  subject        Subject            @relation(fields: [subjectId], references: [id])
-  creator        User?              @relation("LessonCreator", fields: [createdById], references: [id])
-  reviewer       User?              @relation("LessonReviewer", fields: [reviewedById], references: [id])
-  vocabulary     VocabularyItem[]
-  grammar        GrammarPoint[]
-  exerciseSets   ExerciseSet[]
-  progress       LessonProgress[]
+  id            String            @id @default(cuid())
+  gradeId       String
+  subjectId     String
+  createdById   String?
+  reviewedById  String?
+  slug          String
+  title         String
+  summary       String?           @db.Text
+  imageUrl      String?           @db.VarChar(500)
+  audioUrl      String?           @db.VarChar(500)
+  learningGoals Json?
+  content       Json
+  status        PublicationStatus @default(DRAFT)
+  source        ContentSource     @default(HUMAN)
+  sourceModel   String?
+  promptVersion String?
+  version       Int               @default(1)
+  publishedAt   DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  grade         Grade             @relation(fields: [gradeId], references: [id])
+  subject       Subject           @relation(fields: [subjectId], references: [id])
+  creator       User?             @relation("LessonCreator", fields: [createdById], references: [id])
+  reviewer      User?             @relation("LessonReviewer", fields: [reviewedById], references: [id])
+  vocabulary    VocabularyItem[]
+  grammar       GrammarPoint[]
+  exerciseSets  ExerciseSet[]
+  progress      LessonProgress[]
 
   @@unique([gradeId, subjectId, slug, version])
   @@index([gradeId, subjectId, status])
 }
 
 model VocabularyItem {
-  id             String   @id @default(cuid())
-  lessonId       String
-  word           String
-  partOfSpeech   String?
-  pronunciation  String?
-  meaningEn      String?
-  meaningVi      String?
-  exampleEn      String?
-  exampleVi      String?
-  position       Int      @default(0)
-  lesson         Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  id            String   @id @default(cuid())
+  lessonId      String
+  word          String
+  partOfSpeech  String?
+  pronunciation String?
+  meaningEn     String?  @db.Text
+  meaningVi     String?  @db.Text
+  exampleEn     String?  @db.Text
+  exampleVi     String?  @db.Text
+  imageUrl      String?  @db.VarChar(500)
+  audioUrl      String?  @db.VarChar(500)
+  position      Int      @default(0)
+  lesson        Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@index([lessonId, position])
 }
 
 model GrammarPoint {
-  id             String   @id @default(cuid())
-  lessonId       String
-  title          String
-  structure      String?
-  explanationEn  String?
-  explanationVi  String?
-  examples       Json?
-  position       Int      @default(0)
-  lesson         Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  id            String   @id @default(cuid())
+  lessonId      String
+  title         String
+  structure     String?  @db.Text
+  explanationEn String?  @db.Text
+  explanationVi String?  @db.Text
+  examples      Json?
+  position      Int      @default(0)
+  lesson        Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@index([lessonId, position])
 }
 
 model ExerciseSet {
-  id          String             @id @default(cuid())
+  id          String            @id @default(cuid())
   lessonId    String
   title       String
-  description String?
-  difficulty  Difficulty         @default(EASY)
-  status      PublicationStatus  @default(DRAFT)
-  source      ContentSource      @default(HUMAN)
+  description String?           @db.Text
+  difficulty  Difficulty        @default(EASY)
+  status      PublicationStatus @default(DRAFT)
+  source      ContentSource     @default(HUMAN)
   questions   Question[]
   attempts    Attempt[]
-  lesson      Lesson             @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
+  lesson      Lesson            @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
 
   @@index([lessonId, status, difficulty])
 }
 
 model Question {
-  id             String          @id @default(cuid())
-  exerciseSetId  String
-  type           QuestionType
-  prompt         String
-  explanation    String?
-  answerKey      Json
-  points         Float           @default(1)
-  position       Int             @default(0)
-  options        QuestionOption[]
-  answers        AttemptAnswer[]
-  exerciseSet    ExerciseSet     @relation(fields: [exerciseSetId], references: [id], onDelete: Cascade)
+  id            String           @id @default(cuid())
+  exerciseSetId String
+  type          QuestionType
+  prompt        String           @db.Text
+  explanation   String?          @db.Text
+  imageUrl      String?          @db.VarChar(500)
+  audioUrl      String?          @db.VarChar(500)
+  answerKey     Json
+  points        Float            @default(1)
+  position      Int              @default(0)
+  options       QuestionOption[]
+  answers       AttemptAnswer[]
+  exerciseSet   ExerciseSet      @relation(fields: [exerciseSetId], references: [id], onDelete: Cascade)
 
   @@index([exerciseSetId, position])
 }
 
 model QuestionOption {
-  id          String   @id @default(cuid())
-  questionId  String
-  label       String
-  content     String
-  position    Int      @default(0)
-  isCorrect   Boolean  @default(false)
-  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  questionId String
+  label      String
+  content    String   @db.Text
+  imageUrl   String?  @db.VarChar(500)
+  audioUrl   String?  @db.VarChar(500)
+  position   Int      @default(0)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@index([questionId, position])
 }
 
 model Attempt {
-  id             String        @id @default(cuid())
-  userId         String
-  exerciseSetId  String
-  status         AttemptStatus @default(IN_PROGRESS)
-  startedAt      DateTime      @default(now())
-  submittedAt    DateTime?
-  score          Float?
-  answers        AttemptAnswer[]
-  user            User          @relation(fields: [userId], references: [id])
-  exerciseSet     ExerciseSet   @relation(fields: [exerciseSetId], references: [id])
+  id            String          @id @default(cuid())
+  userId        String
+  exerciseSetId String
+  status        AttemptStatus   @default(IN_PROGRESS)
+  startedAt     DateTime        @default(now())
+  submittedAt   DateTime?
+  score         Float?
+  maxScore      Float?
+  answers       AttemptAnswer[]
+  user          User            @relation(fields: [userId], references: [id])
+  exerciseSet   ExerciseSet     @relation(fields: [exerciseSetId], references: [id])
 
   @@index([userId, startedAt])
 }
 
 model AttemptAnswer {
-  id             String   @id @default(cuid())
-  attemptId      String
-  questionId     String
-  response       Json
-  isCorrect      Boolean?
-  pointsEarned   Float?
-  attempt        Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  question       Question @relation(fields: [questionId], references: [id])
+  id           String   @id @default(cuid())
+  attemptId    String
+  questionId   String
+  response     Json
+  isCorrect    Boolean?
+  pointsEarned Float?
+  attempt      Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question     Question @relation(fields: [questionId], references: [id])
 
   @@unique([attemptId, questionId])
 }
@@ -217,6 +237,9 @@ model LessonProgress {
   id          String    @id @default(cuid())
   userId      String
   lessonId    String
+  score       Int       @default(0)
+  starsEarned Int       @default(0)
+  isCompleted Boolean   @default(false)
   startedAt   DateTime  @default(now())
   completedAt DateTime?
   updatedAt   DateTime  @updatedAt
@@ -227,18 +250,20 @@ model LessonProgress {
 }
 
 model AiGenerationJob {
-  id             String   @id @default(cuid())
-  requestedById  String
-  taskType       String
-  input          Json
-  status         String   @default("PENDING")
-  provider       String
-  model          String?
-  promptVersion  String
-  output         Json?
-  errorCode      String?
-  createdAt      DateTime @default(now())
-  completedAt    DateTime?
+  id            String      @id @default(cuid())
+  requestedById String
+  taskType      String
+  input         Json
+  status        AiJobStatus @default(PENDING)
+  provider      String
+  model         String?
+  promptVersion String
+  output        Json?
+  errorCode     String?
+  errorMessage  String?     @db.Text
+  createdAt     DateTime    @default(now())
+  completedAt   DateTime?
+  requestedBy   User        @relation(fields: [requestedById], references: [id])
 
   @@index([requestedById, createdAt])
   @@index([status, createdAt])
