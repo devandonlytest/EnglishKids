@@ -20,9 +20,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
-        body: ["var(--font-quicksand)", "system-ui", "sans-serif"],
-        fun: ["var(--font-fredoka)", "cursive", "sans-serif"],
+        display: ["var(--font-nunito)", "var(--font-outfit)", "system-ui", "sans-serif"],
+        heading: ["var(--font-nunito)", "var(--font-outfit)", "system-ui", "sans-serif"],
+        body: ["var(--font-quicksand)", "var(--font-nunito)", "system-ui", "sans-serif"],
+        fun: ["var(--font-baloo)", "var(--font-fredoka)", "cursive", "sans-serif"],
       },
       borderRadius: {
         "3xl": "1.75rem",

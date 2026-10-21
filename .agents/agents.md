@@ -28,3 +28,37 @@ Develop and maintain an English-learning platform for children. The initial curr
 - Do not expose answer keys to student clients before submission.
 - Record prompt version, provider/model, and generation status where useful.
 - Never use student data as an AI prompt unless necessary and appropriately protected.
+
+## EduKids Agents & Skills Registry
+
+Các agents và skills khả dụng trong dự án:
+
+### ⚙️ Vận Hành & Lập Trình (Core Development)
+- **Agent Dev (`/developer`):** Chuyên thực thi code Full-Stack (Frontend/Backend) và quản lý vòng lặp task `IN_PROGRESS` ➔ `REVIEW`.
+  - *Path:* `.agents/skills/developer/SKILL.md`
+- **Frontend Specialist (`/fe`):** Chuyên trách code React/Next.js UI, Tailwind tokens, nút 3D xúc giác và hoạt họa Framer Motion.
+  - *Path:* `.agents/skills/fe/SKILL.md`
+- **Backend Architecture (`/be`):** Chuyên trách Next.js Route Handlers, Prisma ORM, Auth, Gemini AI và chấm điểm bài tập.
+  - *Path:* `.agents/skills/be/SKILL.md`
+- **Agent Design (`/design`):** Giám đốc UI/UX & Kids Design System (bảng màu, font chữ, bố cục cho trẻ 4-8 tuổi).
+  - *Path:* `.agents/skills/design/SKILL.md`
+- **Agent QA (`/qa`):** Kiểm định chất lượng code, chạy test, soát Acceptance Criteria và duyệt `PASS` / `FAIR`.
+  - *Path:* `.agents/skills/qa/SKILL.md`
+- **Task Planner (`/task-plan`):** Phân tích tính năng và tự động bẻ nhỏ thành danh sách task Backend/Frontend đưa vào `TASKS.md`.
+  - *Path:* `.agents/skills/task-plan/SKILL.md`
+
+### 📚 Sáng Tạo Nội Dung Giáo Dục (Curriculum & AI Generators)
+- **English Vocab (`/english-vocab`):** Tạo bài học từ vựng song ngữ kèm quiz tương tác.
+  - *Path:* `.agents/skills/english-vocab/SKILL.md`
+- **English Phonics (`/english-phonics`):** Tạo bài tập ngữ âm, phát âm và vần điệu cho trẻ.
+  - *Path:* `.agents/skills/english-phonics/SKILL.md`
+- **Math Kids (`/math-kids`):** Tạo bài toán đố vui theo cốt truyện hình ảnh cho trẻ.
+  - *Path:* `.agents/skills/math-kids/SKILL.md`
+- **Story Creative (`/story-creative`):** Tạo truyện ngụ ngôn và bài học đạo đức ngắn.
+  - *Path:* `.agents/skills/story-creative/SKILL.md`
+
+### 🛡️ Kiểm Duyệt & Chuẩn Thiết Kế (Safety & Aesthetics)
+- **Pedagogical Review (`/pedagogical-review`):** Kiểm duyệt an toàn tâm lý và tính sư phạm cho trẻ (4-8 tuổi).
+  - *Path:* `.agents/skills/pedagogical-review/SKILL.md`
+- **Taste Skill (`/taste-skill`):** Hệ thống nguyên lý thiết kế UI/UX cao cấp, chống template AI slop.
+  - *Path:* `.agents/skills/taste-skill/SKILL.md`

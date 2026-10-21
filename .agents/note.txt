@@ -1,0 +1,16 @@
+2. Danh mục 12 Skills Chuẩn Xác & Tinh Gọn Hiện Tại:
+⚙️ Nhóm Vận Hành & Lập Trình (Core Development — 6 skills)
+/developer: Kỹ sư Full-Stack — Thực thi code BE + FE, tự động chuyển đổi IN_PROGRESS ➔ REVIEW.
+/fe: Chuyên trách Frontend — React/Next.js UI, Tailwind tokens, nút 3D xúc giác, hoạt họa Framer Motion.
+/be: Chuyên trách Backend — Route Handlers, Prisma, Auth, Gemini AI, chấm điểm bài tập server-side.
+/design: Giám đốc UI/UX — Thiết kế layout, bảng màu, font Fredoka chuẩn trẻ em 4-8 tuổi.
+/qa: Kiểm thử chất lượng — Chạy test, duyệt Acceptance Criteria, chấm PASS hoặc FAIR.
+/task-plan: Phân tích tính năng & tự động chia nhỏ task vào TASKS.md.
+📚 Nhóm Sinh Nội Dung Giáo Dục (Curriculum Generators — 4 skills)
+/english-vocab: Sinh bài học từ vựng tiếng Anh kèm quiz tương tác.
+/english-phonics: Sinh bài tập ngữ âm và phát âm cho trẻ.
+/math-kids: Sinh câu đố toán học trực quan (kẹo, quả, con vật).
+/story-creative: Sinh truyện kể đạo đức, ngụ ngôn cho trẻ.
+🛡️ Nhóm Kiểm Duyệt & Tiêu Chuẩn Giao Diện (2 skills)
+/pedagogical-review: Kiểm duyệt an toàn tâm lý và ngôn từ sư phạm cho trẻ.
+/taste-skill: Bộ nguyên tắc thiết kế UI chống template AI generic, mang lại giao diện tinh tế.

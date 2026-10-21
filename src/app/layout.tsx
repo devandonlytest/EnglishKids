@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
-import { Outfit, Fredoka, Quicksand } from "next/font/google";
+import { Nunito, Baloo_2, Quicksand } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
+const nunito = Nunito({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-nunito",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  variable: "--font-fredoka",
+const baloo2 = Baloo_2({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-baloo",
   display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 
 const quicksand = Quicksand({
   subsets: ["latin", "vietnamese"],
   variable: "--font-quicksand",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -32,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fredoka.variable} ${quicksand.variable}`}>
-      <body className="min-h-[100dvh] flex flex-col bg-[#fffdfa] text-slate-800 antialiased selection:bg-amber-200">
+    <html lang="vi" className={`${nunito.variable} ${baloo2.variable} ${quicksand.variable}`}>
+      <body className="min-h-[100dvh] flex flex-col bg-[#fffdfa] text-slate-800 antialiased selection:bg-amber-200 font-body">
         <Navbar />
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           {children}
